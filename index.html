@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RangRas Mehndi Studio — Bridal &amp; Party Mehndi Artist</title>
+<meta name="description" content="RangRas Mehndi Studio: bridal, Arabic, traditional and party mehndi designs with sample rates. Enquire online.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--maroon:#4a0e18;--maroon2:#6d1425;--gold:#c9a227;--gold2:#e8c766;--cream:#fdf6ec;--ink:#33141a}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink)}
+.sample{background:var(--gold);color:#3a2403;text-align:center;padding:8px 14px;font-size:14px;font-weight:bold;letter-spacing:.4px}
+header{position:sticky;top:0;z-index:50;background:rgba(74,14,24,.96);color:var(--cream);display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.logo{font-size:26px;color:var(--gold2)} .logo b{color:#fff}
+nav a{color:var(--cream);text-decoration:none;margin-left:22px;font-size:15px} nav a:hover{color:var(--gold2)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 15% 20%,#8a1f35 0,transparent 42%),radial-gradient(circle at 85% 85%,#7a5a10 0,transparent 40%),linear-gradient(135deg,var(--maroon),#2c0810 70%);color:var(--cream);padding:64px 5vw 70px}
+.hero::before{content:"";position:absolute;inset:-40%;background-image:radial-gradient(circle,var(--gold) 1.6px,transparent 1.7px),radial-gradient(circle,#e8c766 1px,transparent 1.1px);background-size:90px 90px,55px 55px;background-position:0 0,28px 28px;opacity:.28;animation:drift 26s linear infinite}
+@keyframes drift{to{transform:translate(90px,55px)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;max-width:1180px;margin:auto}
+.eyebrow{color:var(--gold2);letter-spacing:3px;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.05;margin:14px 0} h1 em{color:var(--gold2)}
+.hero p{font-size:18px;line-height:1.65;opacity:.92;max-width:540px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3a2403;border:none;padding:14px 28px;border-radius:40px;font-size:16px;font-weight:bold;cursor:pointer;text-decoration:none;font-family:inherit;box-shadow:0 8px 22px rgba(201,162,39,.4);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)} .btn.small{padding:10px 20px;font-size:14px;width:100%}
+.btn.ghost{background:transparent;color:var(--gold2);border:2px solid var(--gold);box-shadow:none;margin-left:10px}
+.hero-btns{margin-top:28px} .stats{display:flex;gap:34px;margin-top:36px} .stats b{font-size:28px;color:var(--gold2);display:block} .stats span{font-size:13px;opacity:.85}
+.arch-wrap{perspective:1100px;justify-self:center;position:relative}
+.arch{width:min(380px,82vw);aspect-ratio:3/4;object-fit:cover;border-radius:190px 190px 22px 22px;border:5px solid var(--gold);box-shadow:0 30px 60px rgba(0,0,0,.5);transition:transform .25s ease;transform-style:preserve-3d}
+.ring{position:absolute;right:-26px;bottom:26px;width:118px;height:118px;border-radius:50%;background:var(--maroon2);border:2px dashed var(--gold2);color:var(--gold2);display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;padding:12px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.marquee{background:var(--gold);color:var(--maroon);overflow:hidden;white-space:nowrap;padding:11px 0;font-weight:bold;letter-spacing:1px}
+.marquee div{display:inline-block;animation:scroll 24s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:66px 5vw;max-width:1220px;margin:auto}
+h2{font-size:clamp(30px,4vw,44px);color:var(--maroon);text-align:center} .sub{text-align:center;color:#7a5a52;margin:12px auto 34px;max-width:640px;line-height:1.6}
+.orn{text-align:center;color:var(--gold);font-size:22px;letter-spacing:8px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:14px}
+.controls input,.controls select{padding:13px 18px;border:2px solid #e3cfa8;border-radius:40px;font-size:15px;font-family:inherit;background:#fff;min-width:240px}
+.chip{padding:10px 20px;border-radius:40px;border:2px solid var(--gold);background:#fff;color:var(--maroon);cursor:pointer;font-family:inherit;font-size:14px;font-weight:bold}
+.chip.active{background:var(--maroon);color:var(--gold2);border-color:var(--maroon)}
+.count{text-align:center;color:#7a5a52;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:26px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(74,14,24,.13);transition:transform .25s,box-shadow .25s;transform-style:preserve-3d}
+.card:hover{box-shadow:0 22px 44px rgba(74,14,24,.25)}
+.card-img{position:relative} .card-img img{width:100%;height:300px;object-fit:cover;display:block}
+.badge{position:absolute;top:14px;left:14px;background:var(--maroon);color:var(--gold2);padding:5px 14px;border-radius:30px;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.card-body{padding:20px} .card-body h3{color:var(--maroon);font-size:20px;margin-bottom:8px}
+.card-body p{font-size:14.5px;line-height:1.55;color:#6b4a44;min-height:66px}
+.meta{display:flex;justify-content:space-between;align-items:center;margin:12px 0 16px;color:#7a5a52;font-size:14px}
+.price{font-size:21px;font-weight:bold;color:var(--maroon2)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about img.main{width:100%;height:520px;object-fit:cover;border-radius:24px;border:4px solid var(--gold)}
+.about h2{text-align:left} .about p{line-height:1.75;margin:16px 0;color:#5c3a36}
+.ticks{list-style:none;line-height:2} .ticks li::before{content:"✦ ";color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.step{background:linear-gradient(160deg,var(--maroon),var(--maroon2));color:var(--cream);border-radius:20px;padding:30px 24px;text-align:center}
+.step img{width:100%;height:190px;object-fit:cover;border-radius:14px;margin-bottom:18px}
+.step b{color:var(--gold2);font-size:19px;display:block;margin-bottom:8px} .step p{font-size:14.5px;line-height:1.6;opacity:.92}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}
+.quote{background:#fff;border-top:5px solid var(--gold);border-radius:16px;padding:28px;box-shadow:0 10px 26px rgba(74,14,24,.1);line-height:1.65}
+.quote .stars{color:var(--gold);letter-spacing:3px} .quote b{color:var(--maroon);display:block;margin-top:14px}
+.enquiry{background:linear-gradient(150deg,var(--maroon),#2c0810);border-radius:28px;color:var(--cream);padding:48px;display:grid;grid-template-columns:1fr 1.15fr;gap:44px}
+.enquiry h2{color:var(--gold2);text-align:left} .enquiry p{line-height:1.7;opacity:.92;margin-top:14px}
+form label{display:block;font-size:14px;margin:16px 0 6px;color:var(--gold2)}
+form input,form select,form textarea{width:100%;padding:13px 16px;border-radius:12px;border:1px solid #8a5a52;background:#fff8ee;font-family:inherit;font-size:15px;color:var(--ink)}
+form .btn{margin-top:22px;width:100%}
+#done{display:none;background:#fff8ee;color:var(--maroon);border-radius:14px;padding:20px;margin-top:20px;line-height:1.65}
+#done a{color:var(--maroon2);font-weight:bold}
+footer{background:#24060d;color:#d9b8a6;text-align:center;padding:40px 5vw;line-height:1.8;font-size:14.5px}
+footer b{color:var(--gold2);font-size:20px} footer a{color:var(--gold2)}
+@media(max-width:860px){.hero-grid,.about,.enquiry{grid-template-columns:1fr} nav{display:none} .enquiry{padding:32px 22px} .ring{right:2px}}
+</style><script src="pics1.js"></script><script src="pics2.js"></script><script src="pics3.js"></script><script src="pics4.js"></script><script src="pics5.js"></script><script src="pics6.js"></script><script src="pics7.js"></script><script src="pics8.js"></script><script src="pics9.js"></script><script src="pics10.js"></script><script src="pics11.js"></script><script src="pics12.js"></script><script src="pics13.js"></script><script src="pics14.js"></script><script src="pics15.js"></script><script src="pics16.js"></script><script src="pics17.js"></script><script src="pics18.js"></script><script src="pics19.js"></script><script src="pics20.js"></script><script src="pics21.js"></script><script src="pics22.js"></script><script src="pics23.js"></script><script src="pics24.js"></script><script src="pics25.js"></script><script src="pics26.js"></script><script src="pics27.js"></script><script>(function(){function fix(){if(!window.__P)return;document.querySelectorAll('img').forEach(function(el){var s=el.getAttribute('src')||'';var m=s.match(/__PIC(\d+)__/);if(m&&window.__P[m[1]])el.src=window.__P[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var s=el.getAttribute('style')||'';var m=s.match(/__PIC(\d+)__/);if(m&&window.__P[m[1]])el.style.backgroundImage='url('+window.__P[m[1]]+')';});}document.addEventListener('DOMContentLoaded',function(){fix();new MutationObserver(fix).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});setInterval(fix,800);});})();</script></head><body>
+<div class="sample">✦ SAMPLE WEBSITE — demo designs &amp; sample rates for viewing. Real booking details are confirmed on enquiry. ✦</div>
+<header><div class="logo">Rang<b>Ras</b> Mehndi Studio</div>
+<nav><a href="#designs">Designs</a><a href="#artist">The Artist</a><a href="#process">Process</a><a href="#enquire">Enquire</a></nav></header>
+
+<div class="hero"><div class="hero-grid">
+<div><div class="eyebrow">Bridal · Arabic · Traditional Mehndi</div>
+<h1>Mehndi that tells <em>your story</em>, drawn by hand.</h1>
+<p>From full bridal portraits to a delicate Eid trail, every RangRas design is drawn freehand with fresh, natural henna — deep colour, fine lines, and a finish made for your photographs.</p>
+<div class="hero-btns"><a class="btn" href="#designs">See designs &amp; rates</a><a class="btn ghost" href="#enquire">Book your date</a></div>
+<div class="stats"><div><b>18</b><span>sample designs</span></div><div><b>Rs 1,500</b><span>designs from</span></div><div><b>100%</b><span>natural henna</span></div></div></div>
+<div class="arch-wrap"><img class="arch tilt-img" src="__PIC0__" alt="Bride showing intricate mehndi on both palms">
+<div class="ring">✦ FRESH HENNA ✦ DEEP COLOUR ✦</div></div>
+</div></div>
+
+<div class="marquee"><div>BRIDAL MEHNDI ✦ ARABIC TRAILS ✦ EID DESIGNS ✦ MEHNDI-NIGHT GUESTS ✦ BRIDAL FEET ✦ PORTRAIT MEHNDI ✦ BRIDAL MEHNDI ✦ ARABIC TRAILS ✦ EID DESIGNS ✦ MEHNDI-NIGHT GUESTS ✦ BRIDAL FEET ✦ PORTRAIT MEHNDI ✦&nbsp;</div></div>
+
+<section id="designs"><div class="orn">✦ ✦ ✦</div><h2>Designs &amp; Sample Rates</h2>
+<p class="sub">Search a style or filter by occasion. Rates are sample rates for this demo — your final quote depends on coverage, guests and travel.</p>
+<div class="controls">
+<input id="search" type="search" placeholder="Search designs… e.g. peacock, eid, feet">
+<select id="sort"><option value="">Sort: featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+</div>
+<div class="controls" id="chips">
+<button class="chip active" data-cat="All">All</button><button class="chip" data-cat="Bridal">Bridal</button><button class="chip" data-cat="Traditional">Traditional</button><button class="chip" data-cat="Arabic">Arabic</button><button class="chip" data-cat="Minimal">Minimal</button><button class="chip" data-cat="Feet">Feet</button><button class="chip" data-cat="Party">Party</button>
+</div>
+<p class="count" id="count"></p>
+<div class="grid" id="grid">
+<article class="card tilt" data-name="signature full bridal" data-cat="Bridal">
+      <div class="card-img"><img src="__PIC1__" alt="Signature Full Bridal mehndi design"><span class="badge">Bridal</span></div>
+      <div class="card-body"><h3>Signature Full Bridal</h3><p>Both hands to the forearms, dense traditional fill with fine paisley and lattice work.</p>
+      <div class="meta"><span class="price">Rs 25,000</span><span>⏱ 3–4 hrs</span></div>
+      <button class="btn small enquire-btn" data-item="Signature Full Bridal">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="dulha-dulhan portrait bridal" data-cat="Bridal">
+      <div class="card-img"><img src="__PIC2__" alt="Dulha-Dulhan Portrait Bridal mehndi design"><span class="badge">Bridal</span></div>
+      <div class="card-body"><h3>Dulha-Dulhan Portrait Bridal</h3><p>Bride and groom portraits drawn into each palm, framed with full forearm bridal work.</p>
+      <div class="meta"><span class="price">Rs 35,000</span><span>⏱ 4–5 hrs</span></div>
+      <button class="btn small enquire-btn" data-item="Dulha-Dulhan Portrait Bridal">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="red chooriyan bridal palms" data-cat="Bridal">
+      <div class="card-img"><img src="__PIC3__" alt="Red Chooriyan Bridal Palms mehndi design"><span class="badge">Bridal</span></div>
+      <div class="card-body"><h3>Red Chooriyan Bridal Palms</h3><p>Rich full palms made to sit beautifully under red bridal bangles.</p>
+      <div class="meta"><span class="price">Rs 18,000</span><span>⏱ 2.5–3 hrs</span></div>
+      <button class="btn small enquire-btn" data-item="Red Chooriyan Bridal Palms">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="geometric jaali bridal" data-cat="Bridal">
+      <div class="card-img"><img src="__PIC4__" alt="Geometric Jaali Bridal mehndi design"><span class="badge">Bridal</span></div>
+      <div class="card-body"><h3>Geometric Jaali Bridal</h3><p>Bold geometric jaali, checker and diamond bands across hands and forearms.</p>
+      <div class="meta"><span class="price">Rs 22,000</span><span>⏱ 3 hrs</span></div>
+      <button class="btn small enquire-btn" data-item="Geometric Jaali Bridal">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="mor peacock palms" data-cat="Traditional">
+      <div class="card-img"><img src="__PIC5__" alt="Mor Peacock Palms mehndi design"><span class="badge">Traditional</span></div>
+      <div class="card-body"><h3>Mor Peacock Palms</h3><p>Twin peacocks sweeping from palm to forearm with feather paisleys.</p>
+      <div class="meta"><span class="price">Rs 15,000</span><span>⏱ 2–2.5 hrs</span></div>
+      <button class="btn small enquire-btn" data-item="Mor Peacock Palms">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="gulab forearm floral" data-cat="Traditional">
+      <div class="card-img"><img src="__PIC6__" alt="Gulab Forearm Floral mehndi design"><span class="badge">Traditional</span></div>
+      <div class="card-body"><h3>Gulab Forearm Floral</h3><p>Full floral forearm with roses, leaves and shaded petals on one arm.</p>
+      <div class="meta"><span class="price">Rs 12,000</span><span>⏱ 2 hrs</span></div>
+      <button class="btn small enquire-btn" data-item="Gulab Forearm Floral">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="classic paisley palms" data-cat="Traditional">
+      <div class="card-img"><img src="__PIC7__" alt="Classic Paisley Palms mehndi design"><span class="badge">Traditional</span></div>
+      <div class="card-body"><h3>Classic Paisley Palms</h3><p>Elegant central paisleys with trailing vines — a timeless mehndi-night look.</p>
+      <div class="meta"><span class="price">Rs 9,000</span><span>⏱ 1.5–2 hrs</span></div>
+      <button class="btn small enquire-btn" data-item="Classic Paisley Palms">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="mandala palm pair" data-cat="Traditional">
+      <div class="card-img"><img src="__PIC8__" alt="Mandala Palm Pair mehndi design"><span class="badge">Traditional</span></div>
+      <div class="card-body"><h3>Mandala Palm Pair</h3><p>Perfectly matched circular mandalas on both palms with wrist bands.</p>
+      <div class="meta"><span class="price">Rs 8,000</span><span>⏱ 1.5 hrs</span></div>
+      <button class="btn small enquire-btn" data-item="Mandala Palm Pair">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="dulha portrait palm" data-cat="Traditional">
+      <div class="card-img"><img src="__PIC9__" alt="Dulha Portrait Palm mehndi design"><span class="badge">Traditional</span></div>
+      <div class="card-body"><h3>Dulha Portrait Palm</h3><p>A detailed portrait medallion in the palm with full finger work.</p>
+      <div class="meta"><span class="price">Rs 10,000</span><span>⏱ 1.5–2 hrs</span></div>
+      <button class="btn small enquire-btn" data-item="Dulha Portrait Palm">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="arabic floral back hand" data-cat="Arabic">
+      <div class="card-img"><img src="__PIC10__" alt="Arabic Floral Back Hand mehndi design"><span class="badge">Arabic</span></div>
+      <div class="card-body"><h3>Arabic Floral Back Hand</h3><p>One bold shaded flower with Arabic trails across the back of the hand.</p>
+      <div class="meta"><span class="price">Rs 4,500</span><span>⏱ 45 mins</span></div>
+      <button class="btn small enquire-btn" data-item="Arabic Floral Back Hand">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="eid floral trail" data-cat="Arabic">
+      <div class="card-img"><img src="__PIC11__" alt="Eid Floral Trail mehndi design"><span class="badge">Arabic</span></div>
+      <div class="card-body"><h3>Eid Floral Trail</h3><p>A light floral trail from wrist to finger — fresh, pretty and quick.</p>
+      <div class="meta"><span class="price">Rs 3,000</span><span>⏱ 30 mins</span></div>
+      <button class="btn small enquire-btn" data-item="Eid Floral Trail">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="jaali back-hand glove" data-cat="Arabic">
+      <div class="card-img"><img src="__PIC12__" alt="Jaali Back-Hand Glove mehndi design"><span class="badge">Arabic</span></div>
+      <div class="card-body"><h3>Jaali Back-Hand Glove</h3><p>Geometric net glove design covering the back of the hand and wrist.</p>
+      <div class="meta"><span class="price">Rs 5,500</span><span>⏱ 1 hr</span></div>
+      <button class="btn small enquire-btn" data-item="Jaali Back-Hand Glove">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="minimal finger rings" data-cat="Minimal">
+      <div class="card-img"><img src="__PIC13__" alt="Minimal Finger Rings mehndi design"><span class="badge">Minimal</span></div>
+      <div class="card-body"><h3>Minimal Finger Rings</h3><p>Delicate henna rings and tiny bands on each finger, jewellery-style.</p>
+      <div class="meta"><span class="price">Rs 2,000</span><span>⏱ 20 mins</span></div>
+      <button class="btn small enquire-btn" data-item="Minimal Finger Rings">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="kids palm motif" data-cat="Minimal">
+      <div class="card-img"><img src="__PIC14__" alt="Kids Palm Motif mehndi design"><span class="badge">Minimal</span></div>
+      <div class="card-body"><h3>Kids Palm Motif</h3><p>A sweet, simple palm motif with finger bands, gentle for young hands.</p>
+      <div class="meta"><span class="price">Rs 1,500</span><span>⏱ 20 mins</span></div>
+      <button class="btn small enquire-btn" data-item="Kids Palm Motif">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="full bridal feet" data-cat="Feet">
+      <div class="card-img"><img src="__PIC15__" alt="Full Bridal Feet mehndi design"><span class="badge">Feet</span></div>
+      <div class="card-body"><h3>Full Bridal Feet</h3><p>Heavy floral and paisley work from toes to ankles for the big day.</p>
+      <div class="meta"><span class="price">Rs 14,000</span><span>⏱ 2 hrs</span></div>
+      <button class="btn small enquire-btn" data-item="Full Bridal Feet">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="payal anklet feet" data-cat="Feet">
+      <div class="card-img"><img src="__PIC16__" alt="Payal Anklet Feet mehndi design"><span class="badge">Feet</span></div>
+      <div class="card-body"><h3>Payal Anklet Feet</h3><p>Light scattered motifs with an anklet band, made to pair with payal.</p>
+      <div class="meta"><span class="price">Rs 6,000</span><span>⏱ 1 hr</span></div>
+      <button class="btn small enquire-btn" data-item="Payal Anklet Feet">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="mehndi-night guest hands" data-cat="Party">
+      <div class="card-img"><img src="__PIC17__" alt="Mehndi-Night Guest Hands mehndi design"><span class="badge">Party</span></div>
+      <div class="card-body"><h3>Mehndi-Night Guest Hands</h3><p>Pretty party designs for family and friends, priced per guest.</p>
+      <div class="meta"><span class="price">Rs 3,500</span><span>⏱ 40 mins</span></div>
+      <button class="btn small enquire-btn" data-item="Mehndi-Night Guest Hands">Enquire for this design</button></div></article>
+<article class="card tilt" data-name="mehndi-night jewellery hands" data-cat="Party">
+      <div class="card-img"><img src="__PIC18__" alt="Mehndi-Night Jewellery Hands mehndi design"><span class="badge">Party</span></div>
+      <div class="card-body"><h3>Mehndi-Night Jewellery Hands</h3><p>Full hands styled with bangles and a statement ring for mehndi night.</p>
+      <div class="meta"><span class="price">Rs 7,500</span><span>⏱ 1.5 hrs</span></div>
+      <button class="btn small enquire-btn" data-item="Mehndi-Night Jewellery Hands">Enquire for this design</button></div></article>
+</div>
+<p class="count" id="empty" style="display:none">No design matches that search — try “bridal”, “arabic” or “feet”.</p>
+</section>
+
+<section id="artist"><div class="about">
+<img class="main" src="__PIC19__" alt="Mehndi artist applying henna to a client's palm">
+<div><div class="eyebrow" style="color:var(--gold)">Meet the artist</div>
+<h2>Mahnoor Siddiqui</h2>
+<p>Mahnoor draws every design freehand — no stencils, no stickers. Her bridal work mixes classic paisley and jaali with personal touches: portraits, initials hidden in the pattern, and motifs from your own story.</p>
+<ul class="ticks"><li>Fresh natural henna, mixed for deep maroon colour</li>
+<li>Home visits for brides and mehndi-night parties</li>
+<li>Guest designs done quickly without losing detail</li>
+<li>Aftercare guidance for the darkest stain</li></ul>
+<p><a class="btn" href="#enquire">Check your date</a></p></div>
+</div></section>
+
+<section id="process"><div class="orn">✦ ✦ ✦</div><h2>How It Works</h2>
+<p class="sub">Three simple steps from enquiry to deep, dark colour.</p>
+<div class="steps">
+<div class="step"><img src="__PIC20__" alt="Henna cone drawing a floral motif"><b>1 · Choose &amp; enquire</b><p>Pick a design above and send the enquiry form with your date and city. You will get a confirmed quote and time slot.</p></div>
+<div class="step"><img src="__PIC21__" alt="Artist applying mehndi to a bride's palm by candlelight"><b>2 · Relax &amp; be drawn</b><p>Sit back with chai and music while your design is drawn freehand, at home or at your venue.</p></div>
+<div class="step"><img src="__PIC22__" alt="Finished dark mehndi colour on both hands and forearms"><b>3 · Colour &amp; celebrate</b><p>Follow the simple aftercare, keep the paste on, and watch the colour deepen over 24–48 hours.</p></div>
+</div></section>
+
+<section><div class="orn">✦ ✦ ✦</div><h2>Kind Words</h2><p class="sub">Sample reviews shown for this demo website.</p>
+<div class="quotes">
+<div class="quote"><span class="stars">★★★★★</span><p>“My portrait bridal mehndi was the most photographed thing at my wedding. The colour went so dark, everyone asked who drew it.”</p><b>Shanzay Tariq — bride (sample review)</b></div>
+<div class="quote"><span class="stars">★★★★★</span><p>“She finished twenty guests on mehndi night and every single design was different. Calm, quick and so neat.”</p><b>Hoorain Aslam — mehndi host (sample review)</b></div>
+<div class="quote"><span class="stars">★★★★★</span><p>“My Eid trail took half an hour and looked like jewellery. I book every Chaand Raat now.”</p><b>Manahil Rauf — regular client (sample review)</b></div>
+</div></section>
+
+<section id="enquire"><div class="enquiry">
+<div><h2>Enquire &amp; Book</h2>
+<p>Tell us your date and the design you love. This demo form saves your enquiry in your own browser only — then tap the email link to send it to <b>ghaziakhan0525@gmail.com</b>.</p>
+<p>✦ Bridal dates book out first in wedding season<br>✦ Home visits available — mention your area<br>✦ Group rates for mehndi-night guests</p></div>
+<form id="form">
+<label>Your name</label><input id="f-name" required placeholder="e.g. Ayesha">
+<label>Phone / WhatsApp</label><input id="f-phone" required placeholder="03xx-xxxxxxx">
+<label>Design you want</label><select id="f-item"><option value="Signature Full Bridal">Signature Full Bridal — Rs 25,000</option>
+<option value="Dulha-Dulhan Portrait Bridal">Dulha-Dulhan Portrait Bridal — Rs 35,000</option>
+<option value="Red Chooriyan Bridal Palms">Red Chooriyan Bridal Palms — Rs 18,000</option>
+<option value="Geometric Jaali Bridal">Geometric Jaali Bridal — Rs 22,000</option>
+<option value="Mor Peacock Palms">Mor Peacock Palms — Rs 15,000</option>
+<option value="Gulab Forearm Floral">Gulab Forearm Floral — Rs 12,000</option>
+<option value="Classic Paisley Palms">Classic Paisley Palms — Rs 9,000</option>
+<option value="Mandala Palm Pair">Mandala Palm Pair — Rs 8,000</option>
+<option value="Dulha Portrait Palm">Dulha Portrait Palm — Rs 10,000</option>
+<option value="Arabic Floral Back Hand">Arabic Floral Back Hand — Rs 4,500</option>
+<option value="Eid Floral Trail">Eid Floral Trail — Rs 3,000</option>
+<option value="Jaali Back-Hand Glove">Jaali Back-Hand Glove — Rs 5,500</option>
+<option value="Minimal Finger Rings">Minimal Finger Rings — Rs 2,000</option>
+<option value="Kids Palm Motif">Kids Palm Motif — Rs 1,500</option>
+<option value="Full Bridal Feet">Full Bridal Feet — Rs 14,000</option>
+<option value="Payal Anklet Feet">Payal Anklet Feet — Rs 6,000</option>
+<option value="Mehndi-Night Guest Hands">Mehndi-Night Guest Hands — Rs 3,500</option>
+<option value="Mehndi-Night Jewellery Hands">Mehndi-Night Jewellery Hands — Rs 7,500</option>
+</select>
+<label>Event date</label><input id="f-date" type="date">
+<label>How many people?</label><input id="f-guests" type="number" min="1" value="1">
+<label>City / area &amp; anything else</label><textarea id="f-note" rows="3" placeholder="e.g. Gulshan, Karachi — bridal plus 10 guests"></textarea>
+<button class="btn" type="submit">Save my enquiry</button>
+<div id="done"></div>
+</form></div></section>
+
+<footer><b>RangRas Mehndi Studio</b><br>
+Artist: Mahnoor Siddiqui · Enquiries: <a href="mailto:ghaziakhan0525@gmail.com">ghaziakhan0525@gmail.com</a><br>
+Sample website with demo designs and sample rates. Enquiries from this page are stored in your browser only.</footer>
+
+<script>
+var grid=document.getElementById('grid'),cards=[].slice.call(grid.children),
+search=document.getElementById('search'),sort=document.getElementById('sort'),
+count=document.getElementById('count'),empty=document.getElementById('empty'),cat='All';
+function price(c){return parseInt(c.querySelector('.price').textContent.replace(/[^0-9]/g,''),10);}
+function apply(){
+  var q=search.value.trim().toLowerCase(),shown=0;
+  cards.forEach(function(c){
+    var ok=(cat==='All'||c.dataset.cat===cat)&&(!q||c.dataset.name.indexOf(q)>-1||c.dataset.cat.toLowerCase().indexOf(q)>-1);
+    c.style.display=ok?'':'none'; if(ok)shown++;
+  });
+  if(sort.value){cards.slice().sort(function(a,b){return sort.value==='low'?price(a)-price(b):price(b)-price(a);})
+    .forEach(function(c){grid.appendChild(c);});}
+  count.textContent=shown+' design'+(shown===1?'':'s')+' shown';
+  empty.style.display=shown?'none':'block';
+}
+search.addEventListener('input',apply); sort.addEventListener('change',apply);
+document.getElementById('chips').addEventListener('click',function(e){
+  if(!e.target.classList.contains('chip'))return;
+  [].forEach.call(this.children,function(ch){ch.classList.remove('active');});
+  e.target.classList.add('active'); cat=e.target.dataset.cat; apply();
+});
+grid.addEventListener('click',function(e){
+  var b=e.target.closest('.enquire-btn'); if(!b)return;
+  document.getElementById('f-item').value=b.dataset.item;
+  document.getElementById('enquire').scrollIntoView({behavior:'smooth'});
+});
+/* 3D tilt */
+document.addEventListener('mousemove',function(e){
+  var t=e.target.closest('.tilt,.tilt-img'); if(!t)return;
+  var r=t.getBoundingClientRect(),
+  x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  t.style.transform='perspective(900px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)';
+});
+document.addEventListener('mouseout',function(e){
+  var t=e.target.closest('.tilt,.tilt-img'); if(t)t.style.transform='';
+});
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d={name:document.getElementById('f-name').value,phone:document.getElementById('f-phone').value,
+    item:document.getElementById('f-item').value,date:document.getElementById('f-date').value,
+    guests:document.getElementById('f-guests').value,note:document.getElementById('f-note').value};
+  var saved=[];try{saved=JSON.parse(localStorage.getItem('rangras-enquiries')||'[]');}catch(x){saved=[];} saved.push(d);
+  localStorage.setItem('rangras-enquiries',JSON.stringify(saved));
+  var body=encodeURIComponent('Assalam-o-Alaikum, I want to enquire about mehndi.\nName: '+d.name+'\nPhone: '+d.phone+'\nDesign: '+d.item+'\nDate: '+d.date+'\nPeople: '+d.guests+'\nDetails: '+d.note);
+  var done=document.getElementById('done'); done.style.display='block';
+  var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  done.innerHTML='<b>Shukriya, '+esc(d.name)+'!</b> Your enquiry for <b>'+esc(d.item)+'</b> is saved in this browser. '+
+   '<a href="mailto:ghaziakhan0525@gmail.com?subject='+encodeURIComponent('Mehndi enquiry — '+d.item)+'&body='+body+'">Tap here to email it to ghaziakhan0525@gmail.com</a> so your date can be confirmed.';
+});
+apply();
+</script></body></html>
